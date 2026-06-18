@@ -22,7 +22,14 @@ function app_url(string $path = ''): string
 function redirect(string $route = ''): never
 {
     $target = 'index.php' . ($route !== '' ? '?route=' . urlencode($route) : '');
-    header('Location: ' . $target);
+    $url = app_url($target);
+    $status = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' ? 303 : 302;
+
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_write_close();
+    }
+
+    header('Location: ' . $url, true, $status);
     exit;
 }
 

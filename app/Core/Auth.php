@@ -18,7 +18,16 @@ final class Auth
 
     public static function login(array $user): void
     {
-        session_regenerate_id(true);
+        $params = session_get_cookie_params();
+
+        setcookie(session_name(), session_id(), [
+            'expires' => 0,
+            'path' => $params['path'] ?: '/',
+            'domain' => $params['domain'] ?: '',
+            'secure' => (bool) $params['secure'],
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
 
         $_SESSION['user'] = [
             'id' => (int) $user['id'],
