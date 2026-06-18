@@ -27,6 +27,21 @@ $statusCards = [
     <?php endforeach; ?>
 </div>
 
+<div class="content-panel mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div>
+            <h2 class="h5 fw-semibold mb-1">Gestiona tus incidentes</h2>
+            <p class="text-secondary mb-0">Desde aquí ve el historial o registra un nuevo incidente si eres operador.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-secondary" href="index.php?route=incidentes">Ver incidentes</a>
+            <?php if (is_operator()): ?>
+                <a class="btn btn-primary" href="index.php?route=incidentes/crear">Nuevo incidente</a>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
+
 <section class="content-panel">
     <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
         <h2 class="h5 fw-semibold mb-0">Ultimos incidentes</h2>

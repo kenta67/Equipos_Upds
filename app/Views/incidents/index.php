@@ -73,11 +73,11 @@
                                                 </option>
                                             <?php endforeach; ?>
                                         </select>
-                                        <select class="form-select form-select-sm" name="usuario_asignado_id" aria-label="Responsable">
+                                        <select class="form-select form-select-sm" name="usuario_asignado_id" aria-label="Responsable docente">
                                             <option value="">Sin asignar</option>
                                             <?php foreach ($assignableUsers as $user): ?>
                                                 <option value="<?= (int) $user['id'] ?>" <?= (int) ($incident['usuario_asignado_id'] ?? 0) === (int) $user['id'] ? 'selected' : '' ?>>
-                                                    <?= e($user['nombre'] . ' - ' . $user['rol']) ?>
+                                                    <?= e($user['nombre']) ?>
                                                 </option>
                                             <?php endforeach; ?>
                                         </select>

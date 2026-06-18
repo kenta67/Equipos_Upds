@@ -17,7 +17,7 @@ final class IncidentController
             'title' => 'Incidentes',
             'incidents' => Incident::all(['estado_id' => $_GET['estado_id'] ?? null]),
             'statuses' => Status::all(),
-            'assignableUsers' => Auth::hasRole('Coordinador') ? User::assignableUsers() : [],
+            'assignableUsers' => Auth::hasRole('Coordinador') ? User::assignableUsers('Docente') : [],
             'selectedStatus' => $_GET['estado_id'] ?? '',
         ]);
     }

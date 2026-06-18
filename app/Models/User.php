@@ -38,15 +38,19 @@ final class User
         return hash_equals($storedPassword, $password);
     }
 
-    public static function assignableUsers(): array
+    public static function assignableUsers(string $role = 'Docente'): array
     {
         $sql = <<<SQL
             SELECT u.id, u.nombre, u.email, COALESCE(r.nombre, 'Sin rol') AS rol
             FROM usuarios u
             LEFT JOIN roles r ON r.id = u.rol_id
-            ORDER BY r.nombre, u.nombre
+            WHERE r.nombre = :role
+            ORDER BY u.nombre
         SQL;
 
-        return Database::connection()->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+        $statement = Database::connection()->prepare($sql);
+        $statement->execute(['role' => $role]);
+
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
 }
