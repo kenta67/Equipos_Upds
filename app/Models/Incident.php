@@ -16,12 +16,12 @@ final class Incident
         $where = [];
 
         if (!empty($filters['estado_id'])) {
-            $where[] = 'i.estadoid = :estado_id';
+            $where[] = 'i.estado_id = :estado_id';
             $params['estado_id'] = (int) $filters['estado_id'];
         }
 
         if (Auth::hasRole('Operador')) {
-            $where[] = 'i.usuarioreportadorid = :reportador_id';
+            $where[] = 'i.usuario_reportador_id = :reportador_id';
             $params['reportador_id'] = (int) Auth::user()['id'];
         }
 
@@ -34,16 +34,16 @@ final class Incident
                 i.descripcion,
                 i.tipo_incidente,
                 i.fecha_hora,
-                i.estadoid,
-                i.usuarioreportadorid,
-                i.usuarioasignadoid,
+                i.estado_id,
+                i.usuario_reportador_id,
+                i.usuario_asignado_id,
                 e.nombre AS estado,
                 reportador.nombre AS reportador,
                 asignado.nombre AS asignado
             FROM incidentes i
-            LEFT JOIN estados e ON e.id = i.estadoid
-            LEFT JOIN usuarios reportador ON reportador.id = i.usuarioreportadorid
-            LEFT JOIN usuarios asignado ON asignado.id = i.usuarioasignadoid
+            LEFT JOIN estados e ON e.id = i.estado_id
+            LEFT JOIN usuarios reportador ON reportador.id = i.usuario_reportador_id
+            LEFT JOIN usuarios asignado ON asignado.id = i.usuario_asignado_id
             $whereSql
             ORDER BY i.fecha_hora DESC, i.id DESC
         SQL;
@@ -60,14 +60,14 @@ final class Incident
         $where = '';
 
         if (Auth::hasRole('Operador')) {
-            $where = 'WHERE i.usuarioreportadorid = :reportador_id';
+            $where = 'WHERE i.usuario_reportador_id = :reportador_id';
             $params['reportador_id'] = (int) Auth::user()['id'];
         }
 
         $sql = <<<SQL
             SELECT i.id, i.titulo, i.tipo_incidente, i.fecha_hora, e.nombre AS estado
             FROM incidentes i
-            LEFT JOIN estados e ON e.id = i.estadoid
+            LEFT JOIN estados e ON e.id = i.estado_id
             $where
             ORDER BY i.fecha_hora DESC, i.id DESC
             LIMIT :limit
@@ -93,16 +93,16 @@ final class Incident
                 descripcion,
                 tipo_incidente,
                 fecha_hora,
-                estadoid,
-                usuarioreportadorid,
-                usuarioasignadoid
+                estado_id,
+                usuario_reportador_id,
+                usuario_asignado_id
             ) VALUES (
                 :titulo,
                 :descripcion,
                 :tipo_incidente,
                 :fecha_hora,
-                :estadoid,
-                :usuarioreportadorid,
+                :estado_id,
+                :usuario_reportador_id,
                 NULL
             )
         SQL;
@@ -112,8 +112,8 @@ final class Incident
             'descripcion' => $data['descripcion'],
             'tipo_incidente' => $data['tipo_incidente'],
             'fecha_hora' => $data['fecha_hora'],
-            'estadoid' => $pendingId,
-            'usuarioreportadorid' => (int) Auth::user()['id'],
+            'estado_id' => $pendingId,
+            'usuario_reportador_id' => (int) Auth::user()['id'],
         ]);
     }
 
@@ -121,15 +121,15 @@ final class Incident
     {
         $sql = <<<SQL
             UPDATE incidentes
-            SET estadoid = :estadoid,
-                usuarioasignadoid = :usuarioasignadoid
+            SET estado_id = :estado_id,
+                usuario_asignado_id = :usuario_asignado_id
             WHERE id = :id
         SQL;
 
         Database::connection()->prepare($sql)->execute([
             'id' => $id,
-            'estadoid' => $estadoId,
-            'usuarioasignadoid' => $assignedUserId,
+            'estado_id' => $estadoId,
+            'usuario_asignado_id' => $assignedUserId,
         ]);
     }
 
@@ -139,14 +139,14 @@ final class Incident
         $where = '';
 
         if (Auth::hasRole('Operador')) {
-            $where = 'WHERE i.usuarioreportadorid = :reportador_id';
+            $where = 'WHERE i.usuario_reportador_id = :reportador_id';
             $params['reportador_id'] = (int) Auth::user()['id'];
         }
 
         $sql = <<<SQL
             SELECT COALESCE(e.nombre, 'Sin estado') AS estado, COUNT(*) AS total
             FROM incidentes i
-            LEFT JOIN estados e ON e.id = i.estadoid
+            LEFT JOIN estados e ON e.id = i.estado_id
             $where
             GROUP BY e.nombre
             ORDER BY e.nombre

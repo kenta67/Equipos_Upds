@@ -68,7 +68,7 @@
                                         <input type="hidden" name="id" value="<?= (int) $incident['id'] ?>">
                                         <select class="form-select form-select-sm" name="estado_id" aria-label="Estado">
                                             <?php foreach ($statuses as $status): ?>
-                                                <option value="<?= (int) $status['id'] ?>" <?= (int) $incident['estadoid'] === (int) $status['id'] ? 'selected' : '' ?>>
+                                                <option value="<?= (int) $status['id'] ?>" <?= (int) $incident['estado_id'] === (int) $status['id'] ? 'selected' : '' ?>>
                                                     <?= e($status['nombre']) ?>
                                                 </option>
                                             <?php endforeach; ?>
@@ -76,7 +76,7 @@
                                         <select class="form-select form-select-sm" name="usuario_asignado_id" aria-label="Responsable">
                                             <option value="">Sin asignar</option>
                                             <?php foreach ($assignableUsers as $user): ?>
-                                                <option value="<?= (int) $user['id'] ?>" <?= (int) ($incident['usuarioasignadoid'] ?? 0) === (int) $user['id'] ? 'selected' : '' ?>>
+                                                <option value="<?= (int) $user['id'] ?>" <?= (int) ($incident['usuario_asignado_id'] ?? 0) === (int) $user['id'] ? 'selected' : '' ?>>
                                                     <?= e($user['nombre'] . ' - ' . $user['rol']) ?>
                                                 </option>
                                             <?php endforeach; ?>

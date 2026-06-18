@@ -14,7 +14,7 @@ final class User
         $sql = <<<SQL
             SELECT u.id, u.nombre, u.email, u.password, r.nombre AS rol
             FROM usuarios u
-            LEFT JOIN roles r ON r.id = u.rolid
+            LEFT JOIN roles r ON r.id = u.rol_id
             WHERE LOWER(u.email) = LOWER(:email)
             LIMIT 1
         SQL;
@@ -43,7 +43,7 @@ final class User
         $sql = <<<SQL
             SELECT u.id, u.nombre, u.email, COALESCE(r.nombre, 'Sin rol') AS rol
             FROM usuarios u
-            LEFT JOIN roles r ON r.id = u.rolid
+            LEFT JOIN roles r ON r.id = u.rol_id
             ORDER BY r.nombre, u.nombre
         SQL;
 

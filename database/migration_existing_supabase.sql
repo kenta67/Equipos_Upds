@@ -24,13 +24,13 @@ INSERT INTO estados (nombre)
 VALUES ('Pendiente'), ('En proceso'), ('Resuelto')
 ON CONFLICT (nombre) DO NOTHING;
 
-INSERT INTO usuarios (nombre, email, password, rolid)
+INSERT INTO usuarios (nombre, email, password, rol_id)
 SELECT 'Operador UPDS', 'operador@upds.edu.bo', crypt('123456', gen_salt('bf')), r.id
 FROM roles r
 WHERE r.nombre = 'Operador'
 ON CONFLICT (email) DO NOTHING;
 
-INSERT INTO usuarios (nombre, email, password, rolid)
+INSERT INTO usuarios (nombre, email, password, rol_id)
 SELECT 'Coordinador UPDS', 'coordinador@upds.edu.bo', crypt('123456', gen_salt('bf')), r.id
 FROM roles r
 WHERE r.nombre = 'Coordinador'
